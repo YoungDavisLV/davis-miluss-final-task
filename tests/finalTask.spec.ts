@@ -6,7 +6,7 @@ import { matchesName, matchesNameOrCategory } from '../utils/searchMatch';
 registerAccountCleanup();
 
 test.describe('Shopping', () => {
-    test('TC-SHOP-001 — Happy path: full shopping flow (register -> browse -> checkout)', async ({ page, shopUser, shopHomePage, signupLoginPage, accountCreationPage, productsPage, cartPage, checkoutPage, paymentPage, paymentConfirmationPage }) => {
+    test('TC-SHOP-001 — Happy path: full shopping flow (register -> browse -> checkout)', { tag: ['@smoke', '@ui', '@checkout'] }, async ({ page, shopUser, shopHomePage, signupLoginPage, accountCreationPage, productsPage, cartPage, checkoutPage, paymentPage, paymentConfirmationPage }) => {
         await epic('Shopping');
         await feature('Checkout');
         await story('Full E2E flow');
@@ -33,7 +33,7 @@ test.describe('Shopping', () => {
         // No Order ID is shown on the confirmation page
     });
 
-    test('TC-SHOP-002 — Search: keyword search returns only matching products', async ({ productsPage, shopApi }) => {
+    test('TC-SHOP-002 — Search: keyword search returns only matching products', { tag: ['@smoke', '@ui', '@search'] }, async ({ productsPage, shopApi }) => {
         await epic('Shopping');
         await feature('Product Search');
         await story('Keyword search');
@@ -54,7 +54,7 @@ test.describe('Shopping', () => {
         expect(results.some((product) => matchesName(product, keyword))).toBe(true);
     });
 
-    test('TC-SHOP-003 — Cart: adding multiple products updates the item count', async ({ productsPage, cartPage }) => {
+    test('TC-SHOP-003 — Cart: adding multiple products updates the item count', { tag: ['@smoke', '@ui', '@cart'] }, async ({ productsPage, cartPage }) => {
         await epic('Shopping');
         await feature('Cart');
         await story('Add multiple products');
@@ -75,7 +75,7 @@ test.describe('Shopping', () => {
         await cartPage.expectCartTotal(first.price + second.price);
     });
 
-    test('TC-SHOP-004 — Cart: removing a product updates the cart', async ({ page, productsPage, cartPage }) => {
+    test('TC-SHOP-004 — Cart: removing a product updates the cart', { tag: ['@smoke', '@ui', '@cart'] }, async ({ page, productsPage, cartPage }) => {
         await epic('Shopping');
         await feature('Cart');
         await story('Remove product');
@@ -111,7 +111,7 @@ test.describe('Shopping', () => {
         expect(pageErrors).toEqual([]);
     });
 
-    test('TC-SHOP-005 — Product detail: product information page shows correct data', async ({ productsPage, productDetailPage }) => {
+    test('TC-SHOP-005 — Product detail: product information page shows correct data', { tag: ['@regression', '@ui', '@product'] }, async ({ productsPage, productDetailPage }) => {
         await epic('Shopping');
         await feature('Product Detail');
         await story('View product info');
@@ -127,7 +127,7 @@ test.describe('Shopping', () => {
 });
 
 test.describe('API', () => {
-    test('TC-SHOP-006 — API: GET /api/productsList returns a valid product list', async ({ shopApi }) => {
+    test('TC-SHOP-006 — API: GET /api/productsList returns a valid product list', { tag: ['@smoke', '@api'] }, async ({ shopApi }) => {
         await epic('API');
         await feature('Products API');
         await story('List all products');
@@ -151,7 +151,7 @@ test.describe('API', () => {
         expect(new Set(ids).size).toBe(ids.length);
     });
 
-    test('TC-SHOP-007 — API: POST /api/searchProduct returns matching results', async ({ shopApi }) => {
+    test('TC-SHOP-007 — API: POST /api/searchProduct returns matching results', { tag: ['@smoke', '@api', '@search'] }, async ({ shopApi }) => {
         await epic('API');
         await feature('Products API');
         await story('Search products');
@@ -166,7 +166,7 @@ test.describe('API', () => {
         expect(products.some((product) => matchesName(product, keyword))).toBe(true);
     });
 
-    test('TC-SHOP-008 — API: POST /api/searchProduct with missing parameter returns 400', async ({ shopApi }) => {
+    test('TC-SHOP-008 — API: POST /api/searchProduct with missing parameter returns 400', { tag: ['@regression', '@api', '@search'] }, async ({ shopApi }) => {
         await epic('API');
         await feature('Products API');
         await story('Missing parameter');
@@ -180,7 +180,7 @@ test.describe('API', () => {
 });
 
 test.describe('Marketing', () => {
-    test('TC-SHOP-009 — Subscription: subscribing from the footer shows a success message', async ({ shopHomePage }) => {
+    test('TC-SHOP-009 — Subscription: subscribing from the footer shows a success message', { tag: ['@regression', '@ui', '@newsletter'] }, async ({ shopHomePage }) => {
         await epic('Marketing');
         await feature('Newsletter');
         await story('Footer subscription');
@@ -196,7 +196,7 @@ test.describe('Marketing', () => {
 });
 
 test.describe('Auth', () => {
-    test('TC-SHOP-010 — Session: authenticated user is redirected away from the login page', async ({ authenticatedShopPage, shopUser, shopHomePage, signupLoginPage }) => {
+    test('TC-SHOP-010 — Session: authenticated user is redirected away from the login page', { tag: ['@regression', '@ui', '@auth'] }, async ({ authenticatedShopPage, shopUser, shopHomePage, signupLoginPage }) => {
         await epic('Auth');
         await feature('Session');
         await story('Redirect logged-in user');
