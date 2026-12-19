@@ -35,8 +35,8 @@ npx playwright test --grep-invert @api
 
 ## Notes
 
-- Site search also matches the category, so "dress" can return items like "Patch Gown". Search tests accept a name or category match.
+- Site search also matches the category, so "dress" and "top" return items without the word in their name. TC-SHOP-002 and TC-SHOP-007 search "jeans" instead, where every result matches by name.
 - The products page is server-rendered and never calls `/api/productsList`, so the grid wait uses the `/products` response.
 - The confirmation page shows no order ID, so TC-SHOP-001 does not check one.
-- The cart page has no overall total, so line totals are summed.
+- The cart page shows no overall total, so TC-SHOP-003 does not check one.
 - The site sometimes returns 503 under load, hence 2 workers and 2 retries.

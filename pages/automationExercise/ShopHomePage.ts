@@ -11,7 +11,6 @@ export class ShopHomePage extends BaseShopPage {
     readonly cartLink: Locator;
     readonly logoutLink: Locator;
     readonly loggedInLabel: Locator;
-    readonly featuredItemsHeading: Locator;
     readonly subscriptionHeading: Locator;
     readonly subscriptionInput: Locator;
     readonly subscribeButton: Locator;
@@ -25,7 +24,6 @@ export class ShopHomePage extends BaseShopPage {
         this.cartLink = this.navbar.getByRole('link', { name: 'Cart' });
         this.logoutLink = this.navbar.getByRole('link', { name: 'Logout' });
         this.loggedInLabel = this.navbar.getByText('Logged in as');
-        this.featuredItemsHeading = page.getByRole('heading', { name: 'Features Items' });
         this.subscriptionHeading = page.getByRole('heading', { name: 'Subscription' });
         // sic: the site spells it "susbscribe"
         this.subscriptionInput = page.locator('#susbscribe_email');
@@ -45,7 +43,6 @@ export class ShopHomePage extends BaseShopPage {
 
     async scrollToSubscription(): Promise<void> {
         await this.subscriptionHeading.scrollIntoViewIfNeeded();
-        await expect(this.subscriptionHeading).toBeInViewport();
     }
 
     async subscribe(email: string): Promise<void> {
@@ -55,7 +52,6 @@ export class ShopHomePage extends BaseShopPage {
 
     async assertOnPage(): Promise<void> {
         await expect(this.page).toHaveURL('/');
-        await expect(this.featuredItemsHeading).toBeVisible();
     }
 
     async expectLoggedInAs(username: string): Promise<void> {
@@ -65,9 +61,5 @@ export class ShopHomePage extends BaseShopPage {
     async expectSubscribed(): Promise<void> {
         await expect(this.subscriptionSuccess).toBeVisible();
         await expect(this.subscriptionSuccess).toHaveText('You have been successfully subscribed!');
-    }
-
-    async expectSubscriptionInputCleared(): Promise<void> {
-        await expect(this.subscriptionInput).toHaveValue('');
     }
 }

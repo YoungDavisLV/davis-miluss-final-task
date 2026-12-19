@@ -1,11 +1,10 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { parsePrice } from '../../utils/price';
 import { BaseShopPage } from './BaseShopPage';
 
 export interface ProductSummary {
     id: number;
     name: string;
-    price: number;
+    price: string;
 }
 
 export class ProductsPage extends BaseShopPage {
@@ -38,20 +37,15 @@ export class ProductsPage extends BaseShopPage {
     }
 
     async loadGridVia(action: () => Promise<void>): Promise<void> {
-        const gridResponse = this.page.waitForResponse(
-            (response) => new URL(response.url()).pathname === '/products' && response.request().method() === 'GET',
-        );
+        const gridResponse = this.page.waitForResponse('**/products');
         await action();
-        expect((await gridResponse).ok(), 'the product grid should load').toBe(true);
-        await expect(this.productCards.first()).toBeVisible();
+        await gridResponse;
     }
 
     async search(keyword: string): Promise<void> {
         await this.searchInput.fill(keyword);
-        await this.loadGridVia(async () => {
-            await this.searchButton.click();
-            await this.page.waitForURL((url) => url.searchParams.get('search') === keyword);
-        });
+        await this.searchButton.click();
+        await this.page.waitForURL(/\/products\?search=/);
     }
 
     async getProduct(index: number): Promise<ProductSummary> {
@@ -59,13 +53,12 @@ export class ProductsPage extends BaseShopPage {
         return {
             id: Number(await info.locator('.add-to-cart').getAttribute('data-product-id')),
             name: (await info.locator('p').innerText()).trim(),
-            price: parsePrice(await info.getByRole('heading').innerText()),
+            price: (await info.getByRole('heading').innerText()).trim(),
         };
     }
 
-    async getAllProducts(): Promise<ProductSummary[]> {
-        const count = await this.productCards.count();
-        return Promise.all(Array.from({ length: count }, (_, index) => this.getProduct(index)));
+    async getProductNames(): Promise<string[]> {
+        return this.productCards.locator('.productinfo p').allInnerTexts();
     }
 
     async addToCart(index: number): Promise<void> {

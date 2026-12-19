@@ -8,7 +8,6 @@ export class CheckoutPage extends BaseShopPage {
     // Selectors
     readonly addressHeading: Locator;
     readonly deliveryAddress: Locator;
-    readonly billingAddress: Locator;
     readonly commentInput: Locator;
     readonly placeOrderButton: Locator;
 
@@ -16,7 +15,6 @@ export class CheckoutPage extends BaseShopPage {
         super(page);
         this.addressHeading = page.getByRole('heading', { name: 'Address Details' });
         this.deliveryAddress = page.locator('#address_delivery');
-        this.billingAddress = page.locator('#address_invoice');
         this.commentInput = page.locator('#ordermsg textarea');
         this.placeOrderButton = page.getByRole('link', { name: 'Place Order' });
     }

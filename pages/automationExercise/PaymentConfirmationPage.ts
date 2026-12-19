@@ -6,12 +6,10 @@ export class PaymentConfirmationPage extends BaseShopPage {
 
     // Selectors
     readonly orderPlacedHeading: Locator;
-    readonly continueButton: Locator;
 
     constructor(page: Page) {
         super(page);
         this.orderPlacedHeading = page.locator('[data-qa="order-placed"]');
-        this.continueButton = page.locator('[data-qa="continue-button"]');
     }
 
     async assertOnPage(): Promise<void> {

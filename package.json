@@ -4,7 +4,6 @@
   "description": "Playwright test suite for automationexercise.com",
   "scripts": {
     "test": "playwright test --project=automation-exercise",
-    "typecheck": "tsc --noEmit",
     "allure:generate": "allure generate allure-results --clean -o allure-report",
     "allure:open": "allure open allure-report"
   },

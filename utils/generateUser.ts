@@ -34,7 +34,7 @@ const pick = <T>(items: readonly T[]): T => items[randomInt(items.length)];
 
 const digits = (length: number): string => Array.from({ length }, () => randomInt(10)).join('');
 
-export function generateUser(overrides: Partial<ShopUser> = {}): ShopUser {
+export function generateUser(): ShopUser {
     const id = `${Date.now().toString(36)}${randomBytes(4).toString('hex')}`;
 
     return {
@@ -55,7 +55,6 @@ export function generateUser(overrides: Partial<ShopUser> = {}): ShopUser {
         city: `City ${digits(3)}`,
         zipcode: digits(5),
         mobileNumber: `555${digits(7)}`,
-        ...overrides,
     };
 }
 

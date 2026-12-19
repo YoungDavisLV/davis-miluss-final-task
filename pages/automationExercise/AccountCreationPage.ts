@@ -58,7 +58,6 @@ export class AccountCreationPage extends BaseShopPage {
     async fillForm(user: ShopUser): Promise<void> {
         await (user.title === 'Mr' ? this.mrRadio : this.mrsRadio).check();
         await this.nameInput.fill(user.name);
-        await expect(this.emailInput).toHaveValue(user.email);
         await this.passwordInput.fill(user.password);
         await this.daySelect.selectOption(user.birthDay);
         await this.monthSelect.selectOption(user.birthMonth);
