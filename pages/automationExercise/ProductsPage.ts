@@ -39,8 +39,7 @@ export class ProductsPage extends BaseShopPage {
 
     async loadGridVia(action: () => Promise<void>): Promise<void> {
         const gridResponse = this.page.waitForResponse(
-            (response) =>
-                new URL(response.url()).pathname === '/products' && response.request().method() === 'GET',
+            (response) => new URL(response.url()).pathname === '/products' && response.request().method() === 'GET',
         );
         await action();
         expect((await gridResponse).ok(), 'the product grid should load').toBe(true);

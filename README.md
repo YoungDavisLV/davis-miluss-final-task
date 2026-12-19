@@ -13,18 +13,18 @@ npm run allure:generate && npm run allure:open
 
 ## Run by tag
 
-| Tag | Tests |
-| --- | --- |
-| `@smoke` | P1: TC-SHOP-001, 002, 003, 004, 006, 007 |
-| `@regression` | P2: TC-SHOP-005, 008, 009, 010 |
-| `@ui` | Browser tests |
-| `@api` | TC-SHOP-006, 007, 008 |
-| `@checkout` | TC-SHOP-001 |
-| `@search` | TC-SHOP-002, 007, 008 |
-| `@cart` | TC-SHOP-003, 004 |
-| `@product` | TC-SHOP-005 |
-| `@newsletter` | TC-SHOP-009 |
-| `@auth` | TC-SHOP-010 |
+| Tag           | Tests                                    |
+| ------------- | ---------------------------------------- |
+| `@smoke`      | P1: TC-SHOP-001, 002, 003, 004, 006, 007 |
+| `@regression` | P2: TC-SHOP-005, 008, 009, 010           |
+| `@ui`         | Browser tests                            |
+| `@api`        | TC-SHOP-006, 007, 008                    |
+| `@checkout`   | TC-SHOP-001                              |
+| `@search`     | TC-SHOP-002, 007, 008                    |
+| `@cart`       | TC-SHOP-003, 004                         |
+| `@product`    | TC-SHOP-005                              |
+| `@newsletter` | TC-SHOP-009                              |
+| `@auth`       | TC-SHOP-010                              |
 
 ```bash
 npx playwright test --grep @smoke

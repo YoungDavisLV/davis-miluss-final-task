@@ -32,8 +32,7 @@ const COUNTRIES = ['India', 'United States', 'Canada', 'Australia', 'Israel', 'N
 
 const pick = <T>(items: readonly T[]): T => items[randomInt(items.length)];
 
-const digits = (length: number): string =>
-    Array.from({ length }, () => randomInt(10)).join('');
+const digits = (length: number): string => Array.from({ length }, () => randomInt(10)).join('');
 
 export function generateUser(overrides: Partial<ShopUser> = {}): ShopUser {
     const id = `${Date.now().toString(36)}${randomBytes(4).toString('hex')}`;
