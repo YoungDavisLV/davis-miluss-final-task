@@ -153,6 +153,7 @@ test.describe('API', () => {
             const { responseCode, products } = await shopApi.getProducts();
 
             expect(responseCode).toBe(200);
+            expect(Array.isArray(products)).toBe(true);
             expect(products.length).toBeGreaterThan(0);
             for (const product of products) {
                 expect(product).toHaveProperty('id');
